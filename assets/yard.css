@@ -1,0 +1,27 @@
+/* the shipyard on ITI's colours (yard.js) */
+.page>.scene.scene--yard{height:auto;aspect-ratio:1/.95;max-height:64svh;width:100%;max-width:min(620px,60svh);margin-inline:auto;padding:0;overflow:hidden;border-radius:0;background:none;cursor:pointer;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.scene--yard::before{display:none}
+.yard{position:absolute;inset:0;overflow:hidden;direction:ltr}
+.y-l{position:absolute;inset:0;pointer-events:none;will-change:transform}
+.scene .y-l img{position:absolute;mix-blend-mode:normal;object-fit:contain}
+.y-sun{position:absolute;left:47%;top:24%;width:24%;aspect-ratio:1;border-radius:50%;background:linear-gradient(200deg,#fed47d,#fdb827 70%);animation:sunup 1.6s cubic-bezier(.2,.7,.2,1) both}
+@keyframes sunup{from{translate:0 45%}}
+.y-tile{aspect-ratio:1;animation:y-tile var(--t) var(--d) infinite both}
+@keyframes y-tile{0%,62%{scale:1;opacity:1}68%,80%{scale:0;opacity:0}86%{scale:1.08;opacity:1}90%,100%{scale:1}}
+.y-sea{position:absolute;left:-6%;right:-6%;top:54%;height:14%;overflow:hidden}
+.sea2{position:absolute;left:0;top:9%;width:200%;height:12px;fill:none;stroke:#cfcfcf;stroke-width:2;stroke-linecap:round;animation:wave 16s linear infinite}
+.sea2.b{top:34%;animation-duration:24s;animation-direction:reverse}
+.y-sand{position:absolute;left:0;right:0;top:66%;bottom:0;background:#f4f1ec;border-radius:0 22% 0 22%/0 44% 0 44%}
+.scene .tower{left:-17%;bottom:4%;margin-bottom:23%;width:40%;height:auto;clip-path:polygon(56% 0,98% 0,98% 45%,93.4% 66%,94% 77%,98% 80%,98% 85%,56% 85%,60.5% 78%,60.5% 66%,57% 45%)}
+.gull{position:absolute;display:block;width:30px;scale:var(--s);animation:glide var(--t) var(--d) linear infinite}
+.gull svg{display:block;width:100%;fill:none;stroke:#333;stroke-width:2.6;stroke-linecap:round;transform-origin:50% 55%;animation:flap .75s ease-in-out infinite alternate}
+@keyframes flap{to{transform:scaleY(-.35)}}
+@keyframes glide{0%{translate:-60px 0}25%{translate:110px -14px}50%{translate:240px 6px}75%{translate:380px -16px}100%{translate:700px -8px}}
+.scene .y-boat img{left:1.5%;width:97%;height:auto;bottom:4%}
+.y-boat{animation:arrive .9s cubic-bezier(.2,.8,.2,1) both}
+.y-boat:last-child{animation-delay:.18s}
+@keyframes arrive{from{opacity:0;translate:0 26px}}
+.plink{position:absolute;width:90px;height:34px;translate:-50% -50%;border:2px solid #fff;border-radius:50%;pointer-events:none;animation:plink .9s ease-out both}
+@keyframes plink{from{scale:.1;opacity:1}to{scale:1.4;opacity:0}}
+.yard.rest *{animation-play-state:paused!important}
+@media (prefers-reduced-motion:reduce){.yard *{animation:none!important}}

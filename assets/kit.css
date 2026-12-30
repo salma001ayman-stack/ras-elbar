@@ -1,0 +1,145 @@
+/* kit.css — the tour in ITI's own UI kit (github: iti-ui, v0.2.0). Only applies under <html class="kit">.
+   Colours, corners and motion come from iti-ui/tokens.css; do not write raw colours here.
+   Rules followed from its DESIGN.md: one red action per screen, pills to press, 28px cards, one leaf corner,
+   Corners are written start/end, never left/right: the kit draws the leaf on the trailing side, so Arabic gets its mirror.
+   coloured tiles, a charcoal slab, no shadows on things that do not float. */
+.kit{--bg:var(--iti-g);--ink:var(--iti-ink);--soft:var(--iti-mut);--red:var(--iti-red);--deep:var(--iti-red);--sun:var(--iti-tile-y-bg);--pale:var(--iti-s);--line:var(--iti-b);--ease:var(--iti-motion-ease);--spring:var(--iti-motion-spring)}
+.kit body{font-family:var(--iti-font-body);font-size:16px;line-height:1.7}
+.kit :focus-visible{outline:2px solid var(--iti-focus);outline-offset:2px}
+.kit h1{font-family:var(--iti-font-heading);font-weight:700;color:var(--ink);font-size:clamp(29px,8.2vw,42px);line-height:1.25}
+.kit[lang="en"] h1,.kit[lang="en"] .door b,.kit[lang="en"] .veil__name b{letter-spacing:-.025em;line-height:1.12}
+.kit h2{font-family:var(--iti-font-heading);font-weight:600}
+.kit .lead{font-size:16px}
+.kit .num{background:var(--ink);color:var(--iti-g);font-family:var(--iti-font-heading)}
+.kit button,.kit a{transition:transform var(--iti-motion-press) var(--ease)}
+.kit .top{background:linear-gradient(var(--bg) 82%,transparent)}
+.kit .top__count,.kit .top__sound,.kit .top__lang{border:1.5px solid var(--line);background:var(--iti-s);color:var(--ink);border-radius:var(--iti-pill);font-family:var(--iti-font-heading);font-weight:600}
+.kit .top__count{padding:0 14px}
+.kit .top__sound[aria-pressed="false"]{color:var(--soft)}
+.kit .top__sound:active,.kit .top__lang:active,.kit .chip:active,.kit .quiet:active,.kit .go:active,.kit .looks button:active{transform:scale(.96)}
+
+.kit .bar{background:linear-gradient(transparent,var(--bg) 30%)}
+.kit .go{min-height:56px;padding:6px 24px;border-radius:var(--iti-pill);box-shadow:none;font-weight:600}
+.kit .go b{font-size:16px;font-weight:600}
+.kit .go small{font-weight:500;opacity:1}
+.kit .go .th{width:52px;height:52px;margin-inline-start:-17px;background:var(--iti-s)}
+.kit .go .th img{width:42px;height:42px}
+.kit .go--show b{font-size:18px}
+.kit .quiet{min-height:44px;padding:0 20px;border:1.5px solid var(--line);border-radius:var(--iti-pill);background:var(--iti-s);color:var(--ink);font-weight:500;font-size:15px;text-decoration:none}
+
+/* home: two tiles */
+.kit .home h2{font-family:var(--iti-font-body);font-size:16px;font-weight:400}
+.kit .door{border-start-start-radius:var(--iti-radius-xl);border-start-end-radius:var(--iti-leaf);border-end-end-radius:var(--iti-radius-xl);border-end-start-radius:var(--iti-radius-xl);box-shadow:none;background:var(--iti-slab);color:var(--iti-slab-ink)}
+.kit .door+.door{background:var(--iti-tile-y-bg);color:var(--iti-tile-y-fg);border-start-start-radius:var(--iti-radius-xl);border-start-end-radius:var(--iti-radius-xl);border-end-end-radius:var(--iti-leaf);border-end-start-radius:var(--iti-radius-xl)}
+.kit .door b{font-family:var(--iti-font-heading);font-weight:700;color:inherit;font-size:clamp(21px,6vw,28px)}
+.kit .door p{color:var(--iti-slab-mut);font-size:14px}
+.kit .door+.door p{color:var(--iti-tile-y-lb)}
+.kit .door__pic::before{background:var(--iti-slab-act)}
+.kit .door+.door .door__pic::before{background:var(--iti-tile-y-sh)}
+.kit .door .beam{background:linear-gradient(90deg,var(--iti-s),transparent 85%)}
+.kit .door em{display:inline-flex;align-items:center;gap:8px;min-height:36px;margin-top:4px;padding:0 14px;border:0;border-radius:var(--iti-pill);background:var(--iti-s);color:var(--iti-ink);font-weight:600;font-size:14px}
+.kit .door em svg{display:block;width:16px;height:16px}
+.kit .meter{display:block;height:6px;margin:0 0 10px;border-radius:var(--iti-pill);background:var(--iti-slab-act);overflow:hidden}
+.kit .meter i{display:block;height:100%;border-radius:inherit;background:var(--iti-yel)}
+.kit .door+.door .meter{background:var(--iti-tile-y-sh)}
+.kit .door+.door .meter i{background:var(--iti-ink)}
+.kit .looks{width:max-content;margin:18px auto 6px;padding:4px;padding-inline-start:16px;border-radius:var(--iti-pill);background:var(--iti-c)}
+.kit .looks button{font-weight:600}
+.kit .looks [aria-pressed="true"]{background:var(--ink);color:var(--iti-g)}
+
+.kit .home .mid{margin-top:12px}
+
+/* tiles */
+.kit [data-tone]{--tile:var(--iti-tile-y-bg);--shade:var(--iti-tile-y-sh)}
+.kit [data-tone="b"]{--tile:var(--iti-tile-b-bg);--shade:var(--iti-tile-b-sh)}
+.kit [data-tone="g"]{--tile:var(--iti-tile-g-bg);--shade:var(--iti-tile-g-sh)}
+.kit [data-tone="p"]{--tile:var(--iti-tone-w2-bg);--shade:color-mix(in srgb,var(--iti-tone-w2-bg),var(--iti-tone-w2-fg) 14%)}
+.kit .grid{gap:16px 10px}
+.kit .tile{font-weight:500;font-size:13.5px}
+.kit .tile .pic{aspect-ratio:1/1.12;margin-bottom:6px;border:1.5px solid var(--line);border-start-start-radius:var(--iti-radius-lg);border-start-end-radius:var(--iti-radius-lg);border-end-end-radius:var(--iti-radius-lg);border-end-start-radius:var(--iti-radius-xs);background:var(--iti-s);overflow:hidden;transition:background .5s}
+.kit .tile .pic::before{display:none}
+.kit .tile.got .pic{background:var(--tile,var(--iti-tile-y-bg));border-color:transparent}
+.kit .tile img{inset:12% 9% 7%;width:82%;height:81%}
+.kit .tile .num{top:7px;inset-inline-start:7px;width:25px;height:25px;font-size:12px}
+.kit .tile:not(.got) .num{background:var(--iti-c);color:var(--ink);box-shadow:none}
+.kit .grid:not(.hunt) .tile.now .pic{border:2px solid var(--ink)}
+.kit .grid:not(.hunt) .tile.now .num{background:var(--red);color:var(--iti-on-red);box-shadow:none}
+.kit .hunt .face img{inset:9% auto auto 50%;width:auto;height:82%}
+.kit .invite{border:1.5px solid var(--line);border-radius:var(--iti-radius-xl);background:var(--iti-s);font-weight:600}
+.kit .invite svg{color:var(--ink)}
+
+/* one chair */
+.kit .thread{gap:3px}
+.kit .thread i{height:6px;border-radius:var(--iti-pill);background:var(--iti-c2)}
+.kit .thread i.been{background:var(--ink)}
+.kit .thread i.on{background:var(--red)}
+.kit .stage{margin:10px 0 0}
+.kit .told .stage{margin-bottom:62px}
+.kit .told .stage.plain{margin-bottom:0}
+.kit .stage::before{content:"";position:absolute;z-index:-3;inset:0;border-radius:var(--iti-radius-xl) calc(var(--iti-leaf)*2) var(--iti-radius-xl) var(--iti-radius-xl);background:url(iti-ui/pattern-grey.svg) 50% 118%/auto 46% repeat-x var(--tile);background-blend-mode:multiply;transition:opacity .4s}
+.kit .chair:not(.told) .stage::before{background-color:var(--iti-s);background-blend-mode:normal;box-shadow:inset 0 0 0 1.5px var(--line)}
+.kit .stage.showing:not(.lifting)::before{opacity:0}
+.kit .stage.big{margin-bottom:0!important}
+.kit .stage.showing>.tools{display:none}
+.kit .sun{display:none}
+/* pattern and corner turn round together, so this one keeps its drawn corners */
+.kit[dir="rtl"] .stage::before{transform:scaleX(-1)}
+/* the pattern belongs to the question; once the chair is out, its tile is plain */
+.kit .chair.told .stage::before{background-image:none}
+.kit .stage>.num{top:14px;inset-inline-start:14px;width:40px;height:40px;font-size:18px}
+.kit .ring{stroke:var(--ink)}
+.kit .ring__say{background:var(--ink);color:var(--iti-g);font-weight:500}
+.kit .chip{min-height:44px;background:var(--iti-s);box-shadow:none;border:1.5px solid var(--line);font-weight:500}
+.kit .chip svg{color:var(--ink)}
+.kit .chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--iti-g)}
+.kit .chip[aria-pressed="true"] svg{color:inherit}
+.kit .ask .where{display:inline-block;padding:3px 14px;border-radius:var(--iti-pill);background:var(--iti-c);color:var(--iti-ink2);font-size:14px;font-weight:500}
+.kit .ask h1{margin-top:10px}
+.kit .ans .q{font-weight:500}
+.kit .ans .sub{font-weight:500;color:var(--soft)}
+.kit .ans .a{margin-top:16px;padding:20px 22px;border:0;border-start-start-radius:var(--iti-radius-xl);border-start-end-radius:var(--iti-radius-xl);border-end-end-radius:var(--iti-leaf);border-end-start-radius:var(--iti-radius-xl);background:var(--iti-slab);color:var(--iti-slab-ink);font-size:18px;font-weight:500}
+.kit dl{padding:6px 20px;border:1.5px solid var(--line);border-radius:var(--iti-radius-xl);background:var(--iti-s)}
+.kit dl div{border-bottom:1px solid var(--line);padding:12px 0}
+.kit dl div:last-child{border:0}
+.kit dt{color:var(--soft);font-weight:500}
+.kit dd{font-weight:500}
+.kit dd a{color:var(--iti-link);text-decoration-color:currentColor;text-decoration-thickness:1px}
+.kit .note{font-size:14px}
+.kit .photo{padding:18px 18px 14px;border:1.5px solid var(--line);border-radius:var(--iti-radius-xl);background:var(--iti-s);font-size:14px}
+
+/* Damietta */
+.kit .scene{border-start-start-radius:var(--iti-radius-xl);border-start-end-radius:var(--iti-radius-xl);border-end-end-radius:calc(var(--iti-leaf)*2);border-end-start-radius:var(--iti-radius-xl);background:var(--iti-tile-b-bg);padding:14px;overflow:hidden}
+.kit .tale .scene,.kit article .scene{background:var(--iti-tile-y-bg)}
+.kit .scene::before{display:none}
+.kit .scene.face img{box-shadow:0 0 0 6px var(--iti-s)}
+.kit .tale .new{color:var(--ink);font-weight:600}
+.kit .hint{margin:4px 0 0;border-start-start-radius:var(--iti-radius-xl);border-start-end-radius:var(--iti-radius-xl);border-end-end-radius:var(--iti-leaf);border-end-start-radius:var(--iti-radius-xl);background:var(--iti-slab);color:var(--iti-slab-ink);box-shadow:none}
+.kit .hint h1{font-size:13px;font-weight:500;color:var(--iti-yel);letter-spacing:0}
+.kit .hint p{font-weight:500}
+.kit .hint output{color:var(--iti-yel);font-weight:600}
+.kit .hint .quiet{min-height:44px;padding:0 18px;border-color:var(--iti-slab-act);background:var(--iti-slab-act);color:var(--iti-slab-ink)}
+.kit .hunt{gap:14px 10px}
+.kit .hunt .pic{aspect-ratio:1/.86}
+.kit .hunt .tile.now .num{display:none}
+
+/* end, postcard, opening */
+.kit .picks [aria-pressed="true"]{background:var(--iti-s);box-shadow:inset 0 0 0 2.5px var(--ink)}
+.kit .picks button{background:var(--iti-s)}
+.kit .postcard{border-radius:var(--iti-radius-md);box-shadow:0 0 0 1px var(--line);rotate:none}
+.kit .glow{background:radial-gradient(circle,var(--iti-tile-y-bg) 0,transparent 66%);opacity:.7}
+.kit .sl{color:var(--ink);font-weight:600}
+.kit .wel{font-weight:500}
+.kit .wel b{font-family:var(--iti-font-heading);font-weight:700}
+
+/* in your room (room.js) */
+.kit .rm,.kit .rm button,.kit .rm__pick{font-family:var(--iti-font-body)}
+.kit .rm button,.kit .rm__pick{font-weight:600}
+.kit .rm__top b{font-family:var(--iti-font-heading);font-weight:600;color:var(--ink);border-radius:var(--iti-pill)}
+.kit .rm__say{background:var(--iti-slab);border-radius:var(--iti-pill);font-weight:500}
+.kit .rm .rm__real,.kit .rm__pick{background:var(--iti-red)}
+
+@media(max-height:620px){.kit h1{font-size:25px}.kit .door em{min-height:32px}}
+@media(min-width:700px){.kit .door{padding:20px}}
+/* a zoomed chair stays inside the window's own shape */
+.kit .fig model-viewer{overflow:hidden;border-start-start-radius:var(--iti-radius-xl);border-start-end-radius:calc(var(--iti-leaf)*2);border-end-end-radius:var(--iti-radius-xl);border-end-start-radius:var(--iti-radius-xl)}
+.kit .stage.showing .fig model-viewer{overflow:visible;border-radius:0}
